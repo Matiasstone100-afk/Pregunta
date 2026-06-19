@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una pregunta importante ❤️</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        margin:0;
+    }
+
+    .contenedor{
+        text-align:center;
+        background:white;
+        padding:40px;
+        border-radius:20px;
+        box-shadow:0 0 20px rgba(0,0,0,0.2);
+    }
+
+    h1{
+        color:#ff4d6d;
+    }
+
+    button{
+        border:none;
+        padding:15px 30px;
+        margin:10px;
+        font-size:18px;
+        border-radius:10px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    #si{
+        background:#4CAF50;
+        color:white;
+    }
+
+    #no{
+        background:#ff4d4d;
+        color:white;
+    }
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h1 id="pregunta">¿Quieres salir conmigo? ❤️</h1>
+
+    <button id="si">Sí</button>
+    <button id="no">No</button>
+</div>
+
+<script>
+const preguntas = [
+    "¿Estás segura? ):",
+    "¿Muy segura? )):,
+    "¿Completamente segura? ))):",
+    "Piénsalo otra vez (:",
+    "Te prometo que será divertido :0",
+    "Última oportunidad :0",
+    "¿De verdad de verdad? )))):"
+];
+
+let indice = 0;
+let tamanoSi = 1;
+
+const pregunta = document.getElementById("pregunta");
+const botonSi = document.getElementById("si");
+const botonNo = document.getElementById("no");
+
+botonNo.addEventListener("click", () => {
+
+    if(indice < preguntas.length){
+        pregunta.textContent = preguntas[indice];
+        indice++;
+    }
+
+    tamanoSi += 0.2;
+    botonSi.style.transform = `scale(${tamanoSi})`;
+
+    botonNo.style.transform = `scale(${1 - indice*0.1})`;
+});
+
+botonSi.addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        flex-direction:column;
+        background:#ffe6ea;
+        font-family:Arial;">
+        <h1 style="color:#ff4d6d;">
+            ¡Sabía que dirías que sí! (((:
+        </h1>
+        <h2>
+            ¿Qué te parece ir a comer algo el fin? (((:
+        </h2>
+    </div>
+    `;
+});
+</script>
+
+</body>
+</html>
